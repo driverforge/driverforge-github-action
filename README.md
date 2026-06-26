@@ -1,0 +1,77 @@
+# anvil-github-action
+
+Install the [Anvil CLI](https://github.com/driverforge/anvil-cli) onto a GitHub Actions
+runner and optionally run a target (`build`, …) in one step. The customer-facing way to
+build and package Control4 drivers in CI.
+
+**Model:** always install `anvil` onto `PATH`, then optionally run a `command`. Omit the
+command for pure environment setup; pass `command: build` for a one-step package.
+
+## Usage
+
+### Environment setup only
+
+`anvil` is left on `PATH` for your own scripting in later steps:
+
+```yaml
+- uses: driverforge/anvil-github-action@v1
+  with:
+    version: '1.4.0'        # pinned, or 'latest'
+- run: anvil build -c release
+```
+
+### Run a target directly (one-step packaging)
+
+```yaml
+- uses: driverforge/anvil-github-action@v1
+  with:
+    command: build
+    project-dir: ./driver
+    configuration: release
+    increment: patch
+```
+
+## Inputs
+
+| Input | Description | Default |
+| --- | --- | --- |
+| `version` | CLI version — pinned (`1.4.0`) or `latest` | `latest` |
+| `command` | Target to run after install (e.g. `build`). Omit for setup-only | `''` |
+| `project-dir` | Driver project path (`--project-dir` / `-p`) | `''` |
+| `configuration` | Build configuration (`--configuration` / `-c`) | `''` |
+| `increment` | Version bump: `major` \| `minor` \| `patch` (`--increment` / `-i`) | `''` |
+| `encrypt` | Script encryption (`--encrypt`). Tri-state: `true` \| `false` \| `<mode>` | `''` |
+| `sourcemap` | Emit a sourcemap (`--sourcemap` / `-s`) | `''` |
+| `unpack` | Keep unpacked output (`--unpack` / `-u`) | `''` |
+| `deploy` | Deploy after build (`--deploy`). Mutually exclusive with `sync` | `''` |
+| `sync` | Hot-sync after build (`--sync`). Mutually exclusive with `deploy` | `''` |
+| `args` | Extra raw args appended to the invocation (escape hatch) | `''` |
+| `github-token` | Reserved; downloads are from public storage and need no token | `''` |
+
+## Outputs
+
+| Output | Description |
+| --- | --- |
+| `version` | The resolved CLI version that was installed |
+| `anvil-path` | Absolute path to the installed `anvil` binary |
+
+## How it works
+
+Detects OS/arch → downloads the pinned release archive from
+`releases.driverforge.com` → **verifies the SHA-256 checksum** → caches it in the runner
+tool-cache (`anvil/<version>/<arch>`) so repeat runs don't re-download → prepends it to
+`PATH` → if `command` is set, runs `anvil <command>` with the mapped flags.
+
+Supported runners: Linux and macOS (`amd64` / `arm64`).
+
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). This repo is a public mirror of a private monorepo, so accepted PRs land via an upstream import and show as **closed** (not merged) with your authorship preserved; the linked guide explains why. Please also read the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Report vulnerabilities privately — see [SECURITY.md](SECURITY.md). Please don't open public issues for security reports.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

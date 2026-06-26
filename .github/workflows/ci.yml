@@ -1,0 +1,53 @@
+name: CI
+
+# Public-mirror CI for the Action. Published from anvil-ci's
+# anvil-github-action/.github/workflows/ — runs on the mirror, not the private
+# monorepo (GitHub only runs workflows from a repo's own root .github/).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck scripts/*.sh
+      - name: Actionlint
+        uses: raven-actions/actionlint@v2
+
+  smoke:
+    # End-to-end: use the action to install the CLI, then prove it's on PATH.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      # Gate on a published release existing so this self-activates once the
+      # anvil CLI release pipeline has run (the manifest 404s before then).
+      - name: Check for a published anvil release
+        id: rel
+        shell: bash
+        run: |
+          if curl -fsSL -o /dev/null https://releases.driverforge.com/anvil-releases/anvil-cli/latest/manifest.json; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No published anvil CLI release yet — skipping live install smoke."
+          fi
+      - name: Install anvil via the action (setup-only)
+        if: steps.rel.outputs.available == 'true'
+        uses: ./
+        with:
+          version: latest
+      - name: anvil is on PATH
+        if: steps.rel.outputs.available == 'true'
+        run: anvil --version

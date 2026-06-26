@@ -1,0 +1,90 @@
+name: 'Anvil CLI'
+description: 'Install the Anvil CLI onto the runner (on PATH) and optionally run a target (build, …).'
+author: 'Driverforge'
+
+branding:
+  icon: 'tool'
+  color: 'orange'
+
+inputs:
+  version:
+    description: 'Anvil CLI version to install — pinned (e.g. 1.4.0) or "latest".'
+    required: false
+    default: 'latest'
+  command:
+    description: 'Anvil target to run after install (e.g. build). Omit for install-only — anvil stays on PATH for later steps.'
+    required: false
+    default: ''
+  project-dir:
+    description: 'Path to the driver project (anvil --project-dir / -p).'
+    required: false
+    default: ''
+  configuration:
+    description: 'Build configuration — swaps config.<name>.lua (anvil build --configuration / -c).'
+    required: false
+    default: ''
+  increment:
+    description: 'Version bump: major | minor | patch (anvil build --increment / -i). "true" uses the CLI default.'
+    required: false
+    default: ''
+  encrypt:
+    description: 'Script encryption (anvil build --encrypt). Tri-state: true | false | <mode>.'
+    required: false
+    default: ''
+  sourcemap:
+    description: 'Emit a sourcemap (anvil build --sourcemap / -s).'
+    required: false
+    default: ''
+  unpack:
+    description: 'Keep unpacked output in dist/ (anvil build --unpack / -u).'
+    required: false
+    default: ''
+  deploy:
+    description: 'Deploy after build (anvil build --deploy). Mutually exclusive with sync.'
+    required: false
+    default: ''
+  sync:
+    description: 'Hot-sync after build (anvil build --sync). Mutually exclusive with deploy.'
+    required: false
+    default: ''
+  args:
+    description: 'Extra raw args appended to the anvil invocation — escape hatch as the CLI grows.'
+    required: false
+    default: ''
+  github-token:
+    description: 'Reserved. Release binaries download from public Azure storage and need no token.'
+    required: false
+    default: ''
+
+outputs:
+  version:
+    description: 'The resolved Anvil CLI version that was installed.'
+    value: ${{ steps.install.outputs.version }}
+  anvil-path:
+    description: 'Absolute path to the installed anvil binary.'
+    value: ${{ steps.install.outputs.anvil-path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: install
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+      run: bash "${{ github.action_path }}/scripts/install.sh"
+
+    - id: run
+      if: ${{ inputs.command != '' }}
+      shell: bash
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_PROJECT_DIR: ${{ inputs.project-dir }}
+        INPUT_CONFIGURATION: ${{ inputs.configuration }}
+        INPUT_INCREMENT: ${{ inputs.increment }}
+        INPUT_ENCRYPT: ${{ inputs.encrypt }}
+        INPUT_SOURCEMAP: ${{ inputs.sourcemap }}
+        INPUT_UNPACK: ${{ inputs.unpack }}
+        INPUT_DEPLOY: ${{ inputs.deploy }}
+        INPUT_SYNC: ${{ inputs.sync }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: bash "${{ github.action_path }}/scripts/run.sh"
