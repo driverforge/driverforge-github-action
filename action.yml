@@ -3,7 +3,7 @@ description: 'Install the Anvil CLI onto the runner (on PATH) and optionally run
 author: 'Driverforge'
 
 branding:
-  icon: 'tool'
+  icon: 'terminal'
   color: 'orange'
 
 inputs:
