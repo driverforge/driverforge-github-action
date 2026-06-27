@@ -40,7 +40,7 @@ command for pure environment setup; pass `command: build` for a one-step package
 | `project-dir` | Driver project path (`--project-dir` / `-p`) | `''` |
 | `configuration` | Build configuration (`--configuration` / `-c`) | `''` |
 | `increment` | Version bump: `major` \| `minor` \| `patch` (`--increment` / `-i`) | `''` |
-| `encrypt` | Script encryption (`--encrypt`). Tri-state: `true` \| `false` \| `<mode>` | `''` |
+| `encrypt` | Force encryption on (`true`) or off (`false`); omit to keep the driver's setting | `''` |
 | `sourcemap` | Emit a sourcemap (`--sourcemap` / `-s`) | `''` |
 | `unpack` | Keep unpacked output (`--unpack` / `-u`) | `''` |
 | `deploy` | Deploy after build (`--deploy`). Mutually exclusive with `sync` | `''` |

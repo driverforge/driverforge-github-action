@@ -20,11 +20,16 @@ case "${INPUT_INCREMENT:-}" in
   *) args+=("--increment=${INPUT_INCREMENT}") ;;
 esac
 
-# encrypt is tri-state: "true" -> bare flag; a mode value -> --encrypt=<value>
+# encrypt: omit = leave driver.xml as authored; true = force on; false = force off.
+# The CLI's --encrypt is a boolean (--encrypt / --encrypt=false), not a mode value.
 case "${INPUT_ENCRYPT:-}" in
-  "" | false | no) : ;;
-  true | yes) args+=(--encrypt) ;;
-  *) args+=("--encrypt=${INPUT_ENCRYPT}") ;;
+  "") : ;;
+  true | yes | 1) args+=(--encrypt) ;;
+  false | no | 0) args+=(--encrypt=false) ;;
+  *)
+    printf '::error::%s\n' "encrypt must be true or false (got '${INPUT_ENCRYPT}')" >&2
+    exit 1
+    ;;
 esac
 
 if is_true "${INPUT_SOURCEMAP:-}"; then args+=(--sourcemap); fi

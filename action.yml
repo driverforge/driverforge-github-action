@@ -28,7 +28,7 @@ inputs:
     required: false
     default: ''
   encrypt:
-    description: 'Script encryption (anvil build --encrypt). Tri-state: true | false | <mode>.'
+    description: 'Force script encryption on (true) or off (false) — anvil build --encrypt. Omit to keep the driver''s authored setting.'
     required: false
     default: ''
   sourcemap:
