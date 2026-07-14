@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Map the action's inputs to an `anvil <command>` invocation and exec it.
+# Map the action's inputs to an `driverforge <command>` invocation and exec it.
 # Runs only when `command` is set (the action.yml step is gated on it).
 #
 # LOCKSTEP: the flag mapping here is kept identical to
@@ -49,5 +49,5 @@ if [ -n "${INPUT_ARGS:-}" ]; then
   args+=("${extra[@]}")
 fi
 
-printf '+ anvil %s\n' "${args[*]}" >&2
-exec anvil "${args[@]}"
+printf '+ driverforge %s\n' "${args[*]}" >&2
+exec driverforge "${args[@]}"

@@ -1,23 +1,23 @@
 # anvil-github-action
 
-Install the [Anvil CLI](https://github.com/driverforge/anvil-cli) onto a GitHub Actions
+Install the [Driverforge CLI](https://github.com/driverforge/anvil-cli) onto a GitHub Actions
 runner and optionally run a target (`build`, …) in one step. The customer-facing way to
 build and package Control4 drivers in CI.
 
-**Model:** always install `anvil` onto `PATH`, then optionally run a `command`. Omit the
+**Model:** always install `driverforge` onto `PATH`, then optionally run a `command`. Omit the
 command for pure environment setup; pass `command: build` for a one-step package.
 
 ## Usage
 
 ### Environment setup only
 
-`anvil` is left on `PATH` for your own scripting in later steps:
+`driverforge` is left on `PATH` for your own scripting in later steps:
 
 ```yaml
 - uses: driverforge/anvil-github-action@v1
   with:
     version: '1.4.0'        # pinned, or 'latest'
-- run: anvil build -c release
+- run: driverforge build -c release
 ```
 
 ### Run a target directly (one-step packaging)
@@ -53,14 +53,14 @@ command for pure environment setup; pass `command: build` for a one-step package
 | Output | Description |
 | --- | --- |
 | `version` | The resolved CLI version that was installed |
-| `anvil-path` | Absolute path to the installed `anvil` binary |
+| `driverforge-path` | Absolute path to the installed `driverforge` binary |
 
 ## How it works
 
 Detects OS/arch → downloads the pinned release archive from
 `releases.driverforge.com` → **verifies the SHA-256 checksum** → caches it in the runner
-tool-cache (`anvil/<version>/<arch>`) so repeat runs don't re-download → prepends it to
-`PATH` → if `command` is set, runs `anvil <command>` with the mapped flags.
+tool-cache (`driverforge/<version>/<arch>`) so repeat runs don't re-download → prepends it to
+`PATH` → if `command` is set, runs `driverforge <command>` with the mapped flags.
 
 Supported runners: Linux and macOS (`amd64` / `arm64`).
 

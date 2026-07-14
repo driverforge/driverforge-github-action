@@ -32,22 +32,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Gate on a published release existing so this self-activates once the
-      # anvil CLI release pipeline has run (the manifest 404s before then).
-      - name: Check for a published anvil release
+      # driverforge CLI release pipeline has run (the manifest 404s before then).
+      - name: Check for a published driverforge release
         id: rel
         shell: bash
         run: |
-          if curl -fsSL -o /dev/null https://releases.driverforge.com/anvil-releases/anvil-cli/latest/manifest.json; then
+          if curl -fsSL -o /dev/null https://releases.driverforge.com/driverforge-releases/driverforge-cli/latest/manifest.json; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::No published anvil CLI release yet — skipping live install smoke."
+            echo "::notice::No published driverforge CLI release yet — skipping live install smoke."
           fi
-      - name: Install anvil via the action (setup-only)
+      - name: Install driverforge via the action (setup-only)
         if: steps.rel.outputs.available == 'true'
         uses: ./
         with:
           version: latest
-      - name: anvil is on PATH
+      - name: driverforge is on PATH
         if: steps.rel.outputs.available == 'true'
-        run: anvil --version
+        run: driverforge --version

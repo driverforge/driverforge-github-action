@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Install the Anvil CLI onto the runner and put it on PATH (tool-cache layout, so
+# Install the Driverforge CLI onto the runner and put it on PATH (tool-cache layout, so
 # repeat runs don't re-download). Resolves "latest" through the release manifest,
-# verifies the archive checksum, and exports `version` + `anvil-path` outputs.
+# verifies the archive checksum, and exports `version` + `driverforge-path` outputs.
 #
 # LOCKSTEP: the detect / resolve / download / checksum logic here is kept
 # identical to anvil-buildkite-plugin/lib/anvil-install.bash. Change both together.
 set -euo pipefail
 
-RELEASES_BASE="https://releases.driverforge.com/anvil-releases/anvil-cli"
+RELEASES_BASE="https://releases.driverforge.com/driverforge-releases/driverforge-cli"
 
 log() { printf '%s\n' "$*" >&2; }
 die() { printf '::error::%s\n' "$*" >&2; exit 1; }
@@ -65,15 +65,15 @@ main() {
   version="$(resolve_version "${INPUT_VERSION:-latest}")"
 
   local base="${RELEASES_BASE}/v${version}"
-  local archive="anvil_${version}_${os}_${arch}.tar.gz"
+  local archive="driverforge_${version}_${os}_${arch}.tar.gz"
 
-  # tool-cache layout: $RUNNER_TOOL_CACHE/anvil/<version>/<arch>/anvil
-  local cache_root="${RUNNER_TOOL_CACHE:-${RUNNER_TEMP:-/tmp}/.anvil-cache}"
-  local dest="${cache_root}/anvil/${version}/${arch}"
-  local bin="${dest}/anvil"
+  # tool-cache layout: $RUNNER_TOOL_CACHE/driverforge/<version>/<arch>/driverforge
+  local cache_root="${RUNNER_TOOL_CACHE:-${RUNNER_TEMP:-/tmp}/.driverforge-cache}"
+  local dest="${cache_root}/driverforge/${version}/${arch}"
+  local bin="${dest}/driverforge"
 
   if [ ! -x "$bin" ]; then
-    log "Installing anvil ${version} (${os}/${arch})"
+    log "Installing driverforge ${version} (${os}/${arch})"
     local tmp
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
@@ -90,19 +90,19 @@ main() {
     [ "$want" = "$got" ] || die "checksum mismatch for ${archive}: expected ${want}, got ${got}"
 
     tar -xzf "${tmp}/${archive}" -C "$tmp"
-    [ -f "${tmp}/anvil" ] || die "archive did not contain an 'anvil' binary"
+    [ -f "${tmp}/driverforge" ] || die "archive did not contain a 'driverforge' binary"
     mkdir -p "$dest"
-    install -m 0755 "${tmp}/anvil" "$bin"
+    install -m 0755 "${tmp}/driverforge" "$bin"
   else
-    log "Reusing cached anvil ${version} (${os}/${arch})"
+    log "Reusing cached driverforge ${version} (${os}/${arch})"
   fi
 
   echo "$dest" >>"${GITHUB_PATH:?GITHUB_PATH not set}"
   {
     echo "version=${version}"
-    echo "anvil-path=${bin}"
+    echo "driverforge-path=${bin}"
   } >>"${GITHUB_OUTPUT:?GITHUB_OUTPUT not set}"
-  log "anvil ${version} ready on PATH"
+  log "driverforge ${version} ready on PATH"
 }
 
 main "$@"

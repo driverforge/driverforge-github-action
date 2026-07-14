@@ -15,7 +15,7 @@ labels: bug
 
 **Environment**
 - Action version (e.g. `v1`, or a pinned SHA):
-- Anvil CLI version requested (`latest` or pinned):
+- Driverforge CLI version requested (`latest` or pinned):
 - Runner OS / arch (e.g. `ubuntu-latest`, `macos-14`):
 
 **Logs**

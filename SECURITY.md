@@ -11,7 +11,7 @@ Please include a description, reproduction steps, and the affected version where
 
 ## Scope
 
-This policy covers the Anvil **GitHub Action** in this repository — the composite action that installs the `anvil` CLI onto a CI runner and optionally runs it. The action ships **no credentials of its own**: it downloads a pinned, checksum-verified `anvil` release from Driverforge's public release storage and puts it on `PATH`. The `anvil` CLI itself, the Anvil backend/ingestion, and the agent are separate and out of scope here.
+This policy covers the Anvil **GitHub Action** in this repository — the composite action that installs the `driverforge` CLI onto a CI runner and optionally runs it. The action ships **no credentials of its own**: it downloads a pinned, checksum-verified `driverforge` release from Driverforge's public release storage and puts it on `PATH`. The `driverforge` CLI itself, the Anvil backend/ingestion, and the agent are separate and out of scope here.
 
 ## Supported versions
 
