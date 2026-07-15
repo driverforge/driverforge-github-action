@@ -59,13 +59,6 @@ esac
 
 if is_true "${INPUT_SOURCEMAP:-}"; then args+=(--sourcemap); fi
 if is_true "${INPUT_UNPACK:-}"; then args+=(--unpack); fi
-if is_true "${INPUT_DEPLOY:-}"; then args+=(--deploy); fi
-if is_true "${INPUT_SYNC:-}"; then args+=(--sync); fi
-
-if is_true "${INPUT_DEPLOY:-}" && is_true "${INPUT_SYNC:-}"; then
-  printf '::error::%s\n' "deploy and sync are mutually exclusive" >&2
-  exit 1
-fi
 
 # args escape hatch: appended verbatim (intentional word-split).
 if [ -n "${INPUT_ARGS:-}" ]; then

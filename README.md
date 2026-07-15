@@ -61,10 +61,12 @@ under the plain driver name (no `-<configuration>` suffix):
 | `no-suffix` | Build a named configuration under the naked driver name (`--no-suffix`); `false` forces suffixing back on | `''` |
 | `sourcemap` | Emit a sourcemap (`--sourcemap` / `-s`) | `''` |
 | `unpack` | Keep unpacked output (`--unpack` / `-u`) | `''` |
-| `deploy` | Deploy after build (`--deploy`). Mutually exclusive with `sync` | `''` |
-| `sync` | Hot-sync after build (`--sync`). Mutually exclusive with `deploy` | `''` |
 | `args` | Extra raw args appended to the invocation (escape hatch) | `''` |
 | `github-token` | Reserved; downloads are from public storage and need no token | `''` |
+
+To ship after building, set `command: deploy` or `command: sync` instead of
+`build` — shipping is its own CLI command that builds first, so there is no
+`deploy`/`sync` input.
 
 ## Outputs
 

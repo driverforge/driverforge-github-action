@@ -47,14 +47,6 @@ inputs:
     description: 'Keep unpacked output in dist/ (driverforge build --unpack / -u).'
     required: false
     default: ''
-  deploy:
-    description: 'Deploy after build (driverforge build --deploy). Mutually exclusive with sync.'
-    required: false
-    default: ''
-  sync:
-    description: 'Hot-sync after build (driverforge build --sync). Mutually exclusive with deploy.'
-    required: false
-    default: ''
   args:
     description: 'Extra raw args appended to the driverforge invocation — escape hatch as the CLI grows.'
     required: false
@@ -94,7 +86,5 @@ runs:
         INPUT_NO_SUFFIX: ${{ inputs.no-suffix }}
         INPUT_SOURCEMAP: ${{ inputs.sourcemap }}
         INPUT_UNPACK: ${{ inputs.unpack }}
-        INPUT_DEPLOY: ${{ inputs.deploy }}
-        INPUT_SYNC: ${{ inputs.sync }}
         INPUT_ARGS: ${{ inputs.args }}
       run: bash "${{ github.action_path }}/scripts/run.sh"
