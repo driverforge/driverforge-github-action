@@ -20,6 +20,19 @@ case "${INPUT_INCREMENT:-}" in
   *) args+=("--increment=${INPUT_INCREMENT}") ;;
 esac
 
+# driver-version: stamp an absolute <version> (driverforge build --version) —
+# mutually exclusive with increment, mirroring the CLI.
+if [ -n "${INPUT_DRIVER_VERSION:-}" ]; then
+  case "${INPUT_INCREMENT:-}" in
+    "" | false | no) : ;;
+    *)
+      printf '::error::%s\n' "increment and driver-version are mutually exclusive" >&2
+      exit 1
+      ;;
+  esac
+  args+=(--version "$INPUT_DRIVER_VERSION")
+fi
+
 # encrypt: omit = leave driver.xml as authored; true = force on; false = force off.
 # The CLI's --encrypt is a boolean (--encrypt / --encrypt=false), not a mode value.
 case "${INPUT_ENCRYPT:-}" in
@@ -28,6 +41,18 @@ case "${INPUT_ENCRYPT:-}" in
   false | no | 0) args+=(--encrypt=false) ;;
   *)
     printf '::error::%s\n' "encrypt must be true or false (got '${INPUT_ENCRYPT}')" >&2
+    exit 1
+    ;;
+esac
+
+# no-suffix: omit = suffix named configurations as usual; true = build under the
+# naked driver name; false = force suffixing back on (boolean, like --encrypt).
+case "${INPUT_NO_SUFFIX:-}" in
+  "") : ;;
+  true | yes | 1) args+=(--no-suffix) ;;
+  false | no | 0) args+=(--no-suffix=false) ;;
+  *)
+    printf '::error::%s\n' "no-suffix must be true or false (got '${INPUT_NO_SUFFIX}')" >&2
     exit 1
     ;;
 esac

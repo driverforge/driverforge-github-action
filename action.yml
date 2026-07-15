@@ -27,8 +27,16 @@ inputs:
     description: 'Version bump: major | minor | patch (driverforge build --increment / -i). "true" uses the CLI default.'
     required: false
     default: ''
+  driver-version:
+    description: 'Stamp an absolute driver <version> for this build (driverforge build --version). Mutually exclusive with increment.'
+    required: false
+    default: ''
   encrypt:
     description: 'Force script encryption on (true) or off (false) — driverforge build --encrypt. Omit to keep the driver''s authored setting.'
+    required: false
+    default: ''
+  no-suffix:
+    description: 'Build a named configuration under the naked driver name — no artifact or display-name suffix (driverforge build --no-suffix). "false" forces suffixing back on; omit to suffix as usual.'
     required: false
     default: ''
   sourcemap:
@@ -81,7 +89,9 @@ runs:
         INPUT_PROJECT_DIR: ${{ inputs.project-dir }}
         INPUT_CONFIGURATION: ${{ inputs.configuration }}
         INPUT_INCREMENT: ${{ inputs.increment }}
+        INPUT_DRIVER_VERSION: ${{ inputs.driver-version }}
         INPUT_ENCRYPT: ${{ inputs.encrypt }}
+        INPUT_NO_SUFFIX: ${{ inputs.no-suffix }}
         INPUT_SOURCEMAP: ${{ inputs.sourcemap }}
         INPUT_UNPACK: ${{ inputs.unpack }}
         INPUT_DEPLOY: ${{ inputs.deploy }}

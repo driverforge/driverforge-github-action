@@ -74,7 +74,9 @@ main() {
 
   if [ ! -x "$bin" ]; then
     log "Installing driverforge ${version} (${os}/${arch})"
-    local tmp
+    # Intentionally not `local`: the EXIT trap fires at script scope after main
+    # returns, where a local would be unbound (fatal under set -u) and the
+    # tempdir would leak.
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
 

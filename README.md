@@ -31,6 +31,22 @@ command for pure environment setup; pass `command: build` for a one-step package
     increment: patch
 ```
 
+### Release build (exact version, encrypted, naked artifact name)
+
+For release pipelines that stamp an explicit version and publish the artifact
+under the plain driver name (no `-<configuration>` suffix):
+
+```yaml
+- uses: driverforge/anvil-github-action@v1
+  with:
+    command: build
+    project-dir: ./driver
+    configuration: prod
+    driver-version: '2026071501'
+    encrypt: true
+    no-suffix: true
+```
+
 ## Inputs
 
 | Input | Description | Default |
@@ -40,7 +56,9 @@ command for pure environment setup; pass `command: build` for a one-step package
 | `project-dir` | Driver project path (`--project-dir` / `-p`) | `''` |
 | `configuration` | Build configuration (`--configuration` / `-c`) | `''` |
 | `increment` | Version bump: `major` \| `minor` \| `patch` (`--increment` / `-i`) | `''` |
+| `driver-version` | Stamp an absolute driver `<version>` (`--version`). Mutually exclusive with `increment` | `''` |
 | `encrypt` | Force encryption on (`true`) or off (`false`); omit to keep the driver's setting | `''` |
+| `no-suffix` | Build a named configuration under the naked driver name (`--no-suffix`); `false` forces suffixing back on | `''` |
 | `sourcemap` | Emit a sourcemap (`--sourcemap` / `-s`) | `''` |
 | `unpack` | Keep unpacked output (`--unpack` / `-u`) | `''` |
 | `deploy` | Deploy after build (`--deploy`). Mutually exclusive with `sync` | `''` |
