@@ -4,7 +4,7 @@
 # verifies the archive checksum, and exports `version` + `driverforge-path` outputs.
 #
 # LOCKSTEP: the detect / resolve / download / checksum logic here is kept
-# identical to anvil-buildkite-plugin/lib/anvil-install.bash. Change both together.
+# identical to driverforge-buildkite-plugin/lib/driverforge-install.bash. Change both together.
 set -euo pipefail
 
 RELEASES_BASE="https://releases.driverforge.com/driverforge-releases/driverforge-cli"

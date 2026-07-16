@@ -3,7 +3,7 @@
 # Runs only when `command` is set (the action.yml step is gated on it).
 #
 # LOCKSTEP: the flag mapping here is kept identical to
-# anvil-buildkite-plugin/lib/anvil-run.bash. Change both together.
+# driverforge-buildkite-plugin/lib/driverforge-run.bash. Change both together.
 set -euo pipefail
 
 is_true() { case "${1:-}" in true | yes | 1) return 0 ;; *) return 1 ;; esac }

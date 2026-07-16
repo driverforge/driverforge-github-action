@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in the Anvil GitHub Action! Contributions are welcome under the project's [MIT license](LICENSE).
+Thanks for your interest in the Driverforge GitHub Action! Contributions are welcome under the project's [MIT license](LICENSE).
 
 ## How this repository works
 

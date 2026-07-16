@@ -1,4 +1,4 @@
-name: 'Anvil CLI'
+name: 'Driverforge CLI'
 description: 'Install the Driverforge CLI onto the runner (on PATH) and optionally run a target (build, …).'
 author: 'Driverforge'
 

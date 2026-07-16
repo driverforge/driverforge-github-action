@@ -1,6 +1,6 @@
-# anvil-github-action
+# driverforge-github-action
 
-Install the [Driverforge CLI](https://github.com/driverforge/anvil-cli) onto a GitHub Actions
+Install the [Driverforge CLI](https://docs.driverforge.dev/cli/overview) onto a GitHub Actions
 runner and optionally run a target (`build`, …) in one step. The customer-facing way to
 build and package Control4 drivers in CI.
 
@@ -14,7 +14,7 @@ command for pure environment setup; pass `command: build` for a one-step package
 `driverforge` is left on `PATH` for your own scripting in later steps:
 
 ```yaml
-- uses: driverforge/anvil-github-action@v1
+- uses: driverforge/driverforge-github-action@v1
   with:
     version: '1.4.0'        # pinned, or 'latest'
 - run: driverforge build -c release
@@ -23,7 +23,7 @@ command for pure environment setup; pass `command: build` for a one-step package
 ### Run a target directly (one-step packaging)
 
 ```yaml
-- uses: driverforge/anvil-github-action@v1
+- uses: driverforge/driverforge-github-action@v1
   with:
     command: build
     project-dir: ./driver
@@ -37,7 +37,7 @@ For release pipelines that stamp an explicit version and publish the artifact
 under the plain driver name (no `-<configuration>` suffix):
 
 ```yaml
-- uses: driverforge/anvil-github-action@v1
+- uses: driverforge/driverforge-github-action@v1
   with:
     command: build
     project-dir: ./driver
