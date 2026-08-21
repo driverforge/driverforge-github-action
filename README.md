@@ -1,6 +1,6 @@
 # driverforge-github-action
 
-Install the [Driverforge CLI](https://docs.driverforge.dev/cli/overview) onto a GitHub Actions
+Install the [Driverforge CLI](https://go.driverforge.com/cli) onto a GitHub Actions
 runner and optionally run a target (`build`, …) in one step. The customer-facing way to
 build and package Control4 drivers in CI.
 
