@@ -1,6 +1,6 @@
 name: CI
 
-# Public-mirror CI for the Action. Published from anvil-ci's
+# Public-mirror CI for the Action. Published from the private monorepo's
 # driverforge-github-action/.github/workflows/ — runs on the mirror, not the private
 # monorepo (GitHub only runs workflows from a repo's own root .github/).
 
