@@ -61,6 +61,7 @@ under the plain driver name (no `-<configuration>` suffix):
 | `no-suffix` | Build a named configuration under the naked driver name (`--no-suffix`); `false` forces suffixing back on | `''` |
 | `sourcemap` | Emit a sourcemap (`--sourcemap` / `-s`) | `''` |
 | `unpack` | Keep unpacked output (`--unpack` / `-u`) | `''` |
+| `warnings-as-errors` | Fail the build before packaging if it emits any warning (`--warnings-as-errors`); recommended for CI | `''` |
 | `args` | Extra raw args appended to the invocation (escape hatch) | `''` |
 | `github-token` | Reserved; downloads are from public storage and need no token | `''` |
 

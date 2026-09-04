@@ -59,6 +59,7 @@ esac
 
 if is_true "${INPUT_SOURCEMAP:-}"; then args+=(--sourcemap); fi
 if is_true "${INPUT_UNPACK:-}"; then args+=(--unpack); fi
+if is_true "${INPUT_WARNINGS_AS_ERRORS:-}"; then args+=(--warnings-as-errors); fi
 
 # args escape hatch: appended verbatim (intentional word-split).
 if [ -n "${INPUT_ARGS:-}" ]; then

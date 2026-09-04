@@ -47,6 +47,10 @@ inputs:
     description: 'Keep unpacked output in dist/ (driverforge build --unpack / -u).'
     required: false
     default: ''
+  warnings-as-errors:
+    description: 'Fail the build (before packaging) if it emits any warning (driverforge build --warnings-as-errors). Recommended for CI, where a warned build must not produce an artifact.'
+    required: false
+    default: ''
   args:
     description: 'Extra raw args appended to the driverforge invocation — escape hatch as the CLI grows.'
     required: false
@@ -86,5 +90,6 @@ runs:
         INPUT_NO_SUFFIX: ${{ inputs.no-suffix }}
         INPUT_SOURCEMAP: ${{ inputs.sourcemap }}
         INPUT_UNPACK: ${{ inputs.unpack }}
+        INPUT_WARNINGS_AS_ERRORS: ${{ inputs.warnings-as-errors }}
         INPUT_ARGS: ${{ inputs.args }}
       run: bash "${{ github.action_path }}/scripts/run.sh"
